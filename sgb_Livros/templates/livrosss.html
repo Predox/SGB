@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo de Livros</title>
+  <style>
+    :root{
+      --bg:#0b0c10; /* dark */
+      --panel:#111318;
+      --card:#171a21;
+      --muted:#8a95a7;
+      --text:#e8ecf1;
+      --primary:#6ee7b7;
+      --accent:#60a5fa;
+      --danger:#f87171;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 800px at 10% -10%,#18202b,transparent), var(--bg);
+    }
+    .container{max-width:1200px; margin-inline:auto; padding:24px;}
+    header{
+      display:grid; gap:16px; align-items:center;
+      grid-template-columns:1fr;
+      margin-bottom:14px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--primary)); display:grid; place-items:center; font-weight:800; color:#0b1220}
+    h1{font-size:clamp(22px,3vw,28px); margin:0}
+
+    .toolbar{
+      display:grid; grid-template-columns:1fr; gap:10px; margin-top:8px;
+    }
+    .toolbar .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+    .toolbar input, .toolbar select{
+      width:100%; padding:10px 12px; border-radius:12px; background:var(--panel); border:1px solid #2a3240; color:var(--text);
+      outline:none; box-shadow:0 0 0 0 rgba(0,0,0,0); transition:border-color .2s, box-shadow .2s;
+    }
+    .toolbar input:focus, .toolbar select:focus{border-color:var(--accent); box-shadow:0 0 0 3px #60a5fa22}
+
+    .grid{
+      display:grid; gap:14px; margin-top:14px;
+      grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    }
+
+    .card{
+      background:linear-gradient(180deg,#1a1f29 0%, #171a21 60%);
+      border:1px solid #222838; border-radius:var(--radius); overflow:hidden; position:relative; display:flex; flex-direction:column;
+    }
+    .cover{
+      height:260px; background:#0e1218; display:grid; place-items:center; position:relative;
+    }
+    .cover img{width:100%; height:100%; object-fit:cover; display:block}
+    .placeholder{
+      width:100%; height:100%; display:grid; place-items:center; background:repeating-linear-gradient(135deg,#101521,#131924 8px,#0f1420 8px,#0f1420 16px);
+      color:#a9b6c8; font-weight:800; font-size:2rem; letter-spacing:.06em;
+    }
+    .badge{position:absolute; top:10px; left:10px; background:#111827cc; padding:6px 8px; border-radius:10px; font-size:.75rem; border:1px solid #273043}
+    .content{padding:12px 12px 8px}
+    .title{font-weight:700; font-size:1rem; margin:0 0 2px}
+    .author{color:var(--muted); font-size:.9rem; margin:0 0 6px}
+    .meta{display:flex; gap:8px; flex-wrap:wrap; color:#a6b4c7; font-size:.8rem}
+    .meta span{background:#121722; border:1px solid #242b3a; padding:4px 8px; border-radius:999px}
+    .card .actions{display:flex; gap:8px; padding:10px 12px 12px; margin-top:auto}
+    button{cursor:pointer; border:0; border-radius:12px; padding:10px 12px; font-weight:600; background:#0f172a; color:var(--text); border:1px solid #23304a}
+    button:hover{filter:brightness(1.1)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#a78bfa); color:#0b1020; border:0}
+
+    /* Modal */
+    dialog{border:1px solid #2a3240; border-radius:20px; background:var(--panel); color:var(--text); width:min(860px,92vw); max-height:90vh}
+    dialog::backdrop{background:#0006}
+    .modal-body{display:grid; grid-template-columns:220px 1fr; gap:18px; padding:16px}
+    .modal-cover{border-radius:14px; overflow:hidden; height:320px; background:#0f1420}
+    .modal-meta{color:#a6b4c7; display:flex; gap:8px; flex-wrap:wrap}
+
+    .empty{opacity:.8; text-align:center; padding:40px 10px; border:1px dashed #2a3448; border-radius:16px}
+
+    @media (max-width:780px){
+      .toolbar .row{grid-template-columns:1fr}
+      .modal-body{grid-template-columns:1fr}
+      .modal-cover{height:240px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">📚</div>
+        <h1>Catálogo de Livros</h1>
+      </div>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Pesquisar por título, autor ou gênero…" aria-label="Pesquisar" />
+        <div class="row">
+          <select id="genre">
+            <option value="">Todos os gêneros</option>
+          </select>
+          <select id="sort">
+            <option value="title">Ordenar: Título (A–Z)</option>
+            <option value="-title">Ordenar: Título (Z–A)</option>
+            <option value="author">Ordenar: Autor (A–Z)</option>
+            <option value="year">Ordenar: Ano (asc)</option>
+            <option value="-year">Ordenar: Ano (desc)</option>
+            <option value="rating">Ordenar: Avaliação (asc)</option>
+            <option value="-rating">Ordenar: Avaliação (desc)</option>
+          </select>
+          <select id="perPage">
+            <option value="12">12 por página</option>
+            <option value="24">24 por página</option>
+            <option value="48">48 por página</option>
+            <option value="9999">Todos</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <div id="grid" class="grid" role="list"></div>
+
+    <div id="empty" class="empty" hidden>
+      Nada encontrado para o filtro atual. Tente limpar a pesquisa ou mudar os filtros.
+    </div>
+
+    <template id="cardTmpl">
+      <article class="card" role="listitem">
+        <div class="cover">
+          <div class="placeholder" data-initials>??</div>
+          <span class="badge" data-genre></span>
+        </div>
+        <div class="content">
+          <h3 class="title" data-title></h3>
+          <p class="author" data-author></p>
+          <div class="meta">
+            <span data-year></span>
+            <span data-pages></span>
+            <span data-rating></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" data-open>Detalhes</button>
+          <button data-wish>Wishlist <span aria-hidden>☆</span></button>
+        </div>
+      </article>
+    </template>
+
+    <dialog id="modal">
+      <div class="modal-body">
+        <div class="modal-cover"><img id="mImg" alt="Capa do livro" style="width:100%;height:100%;object-fit:cover;display:none"></div>
+        <div>
+          <h2 id="mTitle" style="margin:.2rem 0 .4rem"></h2>
+          <p id="mAuthor" style="margin:.2rem 0 .8rem;color:var(--muted)"></p>
+          <div class="modal-meta" style="margin-bottom:10px">
+            <span id="mGenre"></span>
+            <span id="mYear"></span>
+            <span id="mPages"></span>
+            <span id="mRating"></span>
+          </div>
+          <p id="mDesc" style="white-space:pre-wrap"></p>
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
+            <button class="btn-primary" id="mWish">Adicionar à wishlist</button>
+            <button id="mClose">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+  </div>
+
+<script>
+  // ======= Dataset de exemplo =======
+  const BOOKS = [
+    { id:1, title:"Clean Code", author:"Robert C. Martin", year:2008, genre:"Tecnologia", pages:464, rating:4.7, cover:"", desc:"Práticas de engenharia para escrever código legível e sustentável." },
+    { id:2, title:"O Senhor dos Anéis: A Sociedade do Anel", author:"J. R. R. Tolkien", year:1954, genre:"Fantasia", pages:576, rating:4.9, cover:"", desc:"A jornada de Frodo começa levando o Um Anel rumo a Mordor." },
+    { id:3, title:"Dom Casmurro", author:"Machado de Assis", year:1899, genre:"Clássico", pages:288, rating:4.5, cover:"", desc:"O narrador Bentinho rememora sua vida e o relacionamento com Capitu." },
+    { id:4, title:"Harry Potter e a Pedra Filosofal", author:"J. K. Rowling", year:1997, genre:"Fantasia", pages:264, rating:4.8, cover:"", desc:"O início da saga do jovem bruxo em Hogwarts." },
+    { id:5, title:"Sapiens: Uma Breve História da Humanidade", author:"Yuval Noah Harari", year:2011, genre:"História", pages:464, rating:4.6, cover:"", desc:"Como a espécie humana chegou à posição dominante no planeta." },
+    { id:6, title:"Design of Everyday Things", author:"Don Norman", year:2013, genre:"Design", pages:368, rating:4.6, cover:"", desc:"Princípios de design centrado no usuário e usabilidade." },
+    { id:7, title:"1984", author:"George Orwell", year:1949, genre:"Distopia", pages:328, rating:4.8, cover:"", desc:"Vigilância total e controle estatal em Oceânia." },
+    { id:8, title:"O Hobbit", author:"J. R. R. Tolkien", year:1937, genre:"Fantasia", pages:336, rating:4.7, cover:"", desc:"A aventura de Bilbo Bolseiro com anões rumo à Montanha Solitária." },
+    { id:9, title:"Pequeno Manual Antirracista", author:"Djamila Ribeiro", year:2019, genre:"Sociedade", pages:136, rating:4.7, cover:"", desc:"Reflexões e práticas para enfrentar o racismo no dia a dia." },
+    { id:10, title:"Refatoração", author:"Martin Fowler", year:1999, genre:"Tecnologia", pages:448, rating:4.6, cover:"", desc:"Técnicas para melhorar o design do código existente." },
+    { id:11, title:"Mindset", author:"Carol S. Dweck", year:2006, genre:"Psicologia", pages:320, rating:4.4, cover:"", desc:"A mentalidade de crescimento e seus impactos no desempenho." },
+    { id:12, title:"A Guerra dos Tronos", author:"George R. R. Martin", year:1996, genre:"Fantasia", pages:592, rating:4.7, cover:"", desc:"Casas nobres disputam o Trono de Ferro em Westeros." }
+  ];
+
+  // ======= Estado e utilidades =======
+  const state = { q:"", genre:"", sort:"title", perPage:12, page:1, wishlist:new Set(JSON.parse(localStorage.getItem('wishlist')||'[]')) };
+
+  const el = id => document.getElementById(id);
+  const $grid = el('grid');
+  const $empty = el('empty');
+  const $tmpl = document.getElementById('cardTmpl');
+
+  function setInitials(el,title){
+    const initials = title.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+    el.textContent = initials || '📕';
+  }
+
+  function fillGenres(){
+    const genres = Array.from(new Set(BOOKS.map(b=>b.genre))).sort();
+    const sel = el('genre');
+    genres.forEach(g=>{
+      const o = document.createElement('option'); o.value=g; o.textContent=g; sel.appendChild(o);
+    })
+  }
+
+  function applyFilters(){
+    let arr = [...BOOKS];
+    const q = state.q.trim().toLowerCase();
+    if(q){
+      arr = arr.filter(b => [b.title,b.author,b.genre].some(v => (v+"").toLowerCase().includes(q)));
+    }
+    if(state.genre){ arr = arr.filter(b=>b.genre===state.genre); }
+
+    const key = state.sort.replace('-','');
+    const dir = state.sort.startsWith('-')?-1:1;
+    arr.sort((a,b)=>{
+      const va = (a[key]+"").toLowerCase? (a[key]+"").toLowerCase(): a[key];
+      const vb = (b[key]+"").toLowerCase? (b[key]+"").toLowerCase(): b[key];
+      if(va<vb) return -1*dir; if(va>vb) return 1*dir; return 0;
+    })
+
+    return arr;
+  }
+
+  function paginate(arr){
+    const per = state.perPage;
+    const start = (state.page-1)*per;
+    return arr.slice(start,start+per);
+  }
+
+  function render(){
+    const results = applyFilters();
+    const pageItems = paginate(results);
+
+    $grid.innerHTML = '';
+    if(results.length===0){
+      $empty.hidden = false; return;
+    } else { $empty.hidden = true; }
+
+    pageItems.forEach(b=>{
+      const node = $tmpl.content.cloneNode(true);
+      node.querySelector('[data-title]').textContent = b.title;
+      node.querySelector('[data-author]').textContent = b.author;
+      node.querySelector('[data-year]').textContent = `Ano: ${b.year}`;
+      node.querySelector('[data-pages]').textContent = `${b.pages} páginas`;
+      node.querySelector('[data-rating]').textContent = `★ ${b.rating.toFixed(1)}`;
+      node.querySelector('[data-genre]').textContent = b.genre;
+
+      const ph = node.querySelector('[data-initials]');
+      setInitials(ph, b.title);
+
+      const btnOpen = node.querySelector('[data-open]');
+      btnOpen.addEventListener('click', ()=> openModal(b));
+
+      const btnWish = node.querySelector('[data-wish]');
+      if(state.wishlist.has(b.id)) btnWish.classList.add('active');
+      btnWish.addEventListener('click', ()=> toggleWish(b.id, btnWish));
+
+      $grid.appendChild(node);
+    });
+  }
+
+  function toggleWish(id, btn){
+    if(state.wishlist.has(id)) state.wishlist.delete(id); else state.wishlist.add(id);
+    localStorage.setItem('wishlist', JSON.stringify([...state.wishlist]));
+    btn?.classList.toggle('active');
+    btn && (btn.textContent = btn.classList.contains('active') ? 'Na wishlist ✓' : 'Wishlist ☆');
+  }
+
+  function openModal(b){
+    const $m = el('modal');
+    el('mTitle').textContent = b.title;
+    el('mAuthor').textContent = b.author;
+    el('mGenre').textContent = b.genre;
+    el('mYear').textContent = `Ano: ${b.year}`;
+    el('mPages').textContent = `${b.pages} páginas`;
+    el('mRating').textContent = `★ ${b.rating.toFixed(1)}`;
+    el('mDesc').textContent = b.desc || '';
+
+    const img = el('mImg');
+    if(b.cover){ img.src = b.cover; img.style.display='block'; }
+    else { img.style.display='none'; }
+
+    const wishBtn = el('mWish');
+    wishBtn.textContent = state.wishlist.has(b.id) ? 'Remover da wishlist' : 'Adicionar à wishlist';
+    wishBtn.onclick = ()=>{ toggleWish(b.id); wishBtn.textContent = state.wishlist.has(b.id) ? 'Remover da wishlist' : 'Adicionar à wishlist'; };
+
+    el('mClose').onclick = ()=> $m.close();
+    $m.showModal();
+  }
+
+  // ======= Eventos UI =======
+  fillGenres();
+  render();
+
+  el('q').addEventListener('input', e=>{ state.q = e.target.value; state.page=1; render(); })
+  el('genre').addEventListener('change', e=>{ state.genre = e.target.value; state.page=1; render(); })
+  el('sort').addEventListener('change', e=>{ state.sort = e.target.value; render(); })
+  el('perPage').addEventListener('change', e=>{ state.perPage = parseInt(e.target.value,10); state.page=1; render(); })
+
+  // (Opcional) Exponha um método para inserir livros via console
+  window.addBooks = function(newBooks){
+    if(!Array.isArray(newBooks)) return;
+    const nextId = Math.max(...BOOKS.map(b=>b.id))+1;
+    newBooks.forEach((b,i)=>{ b.id = b.id ?? (nextId+i); BOOKS.push(b); })
+    fillSelectOnce();
+    render();
+  }
+
+  // Evitar repetir gêneros ao adicionar via addBooks
+  let genresFilled = true;
+  function fillSelectOnce(){
+    if(!genresFilled){ fillGenres(); genresFilled=true; }
+  }
+</script>
+</body>
+</html>

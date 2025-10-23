@@ -1,9 +1,12 @@
+{% load socialaccount %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Usuário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <style>
         body {
             font-family: Arial, Helvetica, sans-serif;
@@ -69,30 +72,99 @@
         button:hover {
             background: #4d008c;
         }
+
+        .differLogin{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #google{
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #6a11cb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #9a3de1;
+            padding: 10px 20px;
+            text-decoration: none;
+        }
+
+        #google:hover{
+            background: #5a079a;
+        }
+
+        #google span{
+            margin-left: 5px;
+        }
+
+        .cadastroBtn{
+            background: transparent;
+            color: #9a3de1;
+            font-size: 15px;
+        }
+
+        .cadastroBtn:hover{
+            background: transparent;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Cadastro de Usuário</h1>
-
+        {% if erros %}
+        <div class="alert alert-danger">
+            <ul>
+                {% for e in erros %}
+                    <li>{{ e }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        {% if sucesso %}
+        <div class="alert alert-success">{{ sucesso }}</div>
+        {% endif %}
+        
         <form action="{% url 'cadastra' %}" method="post">
             {% csrf_token %}
             <label for="">Usuário:</label>
-            <input type="text" name="nome_usuario" placeholder="Digite o nome do usuário" required>
+            <input type="text" name="nome_usuario" placeholder="Digite o nome do usuário" value="{{ dados.nome_usuario }}" required>
 
             <label for="">Nome:</label>
-            <input type="text" name="primeiroNome" placeholder="Digite o seu nome" required>
+            <input type="text" name="primeiroNome" placeholder="Digite o seu nome" value="{{ dados.primeiroNome }}" required>
 
             <label for="">Sobrenome:</label>
-            <input type="text" name="ultimoNome" placeholder="Digite o seu sobrenome" required>
+            <input type="text" name="ultimoNome" placeholder="Digite o seu sobrenome" value="{{ dados.ultimoNome }}" required>
 
             <label for="">Email:</label>
-            <input type="email" name="email" placeholder="Digite o email do usuário" required>
+            <input type="email" name="email" placeholder="Digite o email do usuário" value="{{ dados.email }}" required>
 
             <label for="">Senha:</label>
             <input type="password" name="senha" placeholder="Digite a senha do usuário" required>
 
             <button type="submit">Cadastrar</button>
+
+            <div class="d-flex align-items-center my-3">
+                <hr class="flex-grow-1">
+                <span class="mx-2 text-muted smaller">ou</span>
+                <hr class="flex-grow-1">
+            </div>
+    
+                <div class="differLogin">
+                    <a href="{% provider_login_url 'google' %}" id="google">
+                        <i class="bi bi-google"></i>
+                        <span>Continue com Google</span>
+                    </a>
+                </div>
+                <br>
+                <br>
         </form>
     </div>
 </body>

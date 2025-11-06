@@ -155,6 +155,69 @@ SGB/
 
 ---
 
+# 💡 Proposta de Melhoria: Aba de Perfil do Usuário com Sistema de Patentes Literárias
+
+A proposta consiste na criação de uma **nova aba de perfil de usuário**, voltada à personalização e **gamificação** do sistema, estimulando o engajamento através de um **rankeamento literário** baseado na quantidade de livros cadastrados.
+
+---
+
+## 👤 Informações exibidas no perfil
+
+- **Foto de perfil editável**  
+  O usuário poderá enviar ou alterar sua foto, que será armazenada no banco de dados.
+
+- **Dados pessoais**  
+  Exibição do nome completo, e-mail e um campo opcional para **descrição pessoal**.
+
+- **Indicador de patente literária**  
+  Um **ícone em pixel art** representará o nível atual do usuário.  
+  Ao **passar o mouse sobre o ícone**, será exibida uma **legenda** com todas as patentes, seus ícones e o número de livros necessários.
+
+- **Progresso e estatísticas**  
+  Exibição da **quantidade de livros cadastrados** e da **posição no ranking geral**.
+
+---
+
+## 🏅 Sistema de Patentes Literárias
+
+A progressão é baseada no total de livros cadastrados.  
+Abaixo estão as 10 patentes sugeridas, com nomes inspirados no universo literário:
+
+| Nível | Patente | Livros necessários | Ícone sugerido |
+|:----:|:-------------------------|:----------------:|:-----------------------------|
+| 1 | **Aprendiz das Letras** | 0–4 | Pena simples |
+| 2 | **Leitor Dedicado** | 5–9 | Livro aberto |
+| 3 | **Escriba Aprendiz** | 10–19 | Pergaminho e pena |
+| 4 | **Guardião dos Livros** | 20–34 | Estante com livros empilhados |
+| 5 | **Bibliotecário Experiente** | 35–49 | Livro com marca-páginas dourado |
+| 6 | **Curador Literário** | 50–69 | Pena sobre manuscrito |
+| 7 | **Mestre das Palavras** | 70–99 | Tomo antigo ornamentado |
+| 8 | **Arquivista Real** | 100–149 | Coroa sobre um livro |
+| 9 | **Sábio das Escrituras** | 150–249 | Livro mágico com brilho roxo |
+| 10 | **Lenda Literária** | 250+ | Ícone dourado com aura luminosa |
+
+---
+
+## ⚙️ Funcionalidades técnicas previstas
+
+- **Upload e armazenamento** de fotos de perfil (`/media/profile_pics/`)
+- **Tabela de ranking** atualizada automaticamente
+- **Sistema de pontuação** baseado na relação entre `User` e `Livros`
+- **Ícone dinâmico de patente** conforme o progresso do usuário
+- **Tooltip interativo** exibindo o guia completo das patentes
+- **Gráfico de progresso opcional**, em formato de barra ou círculo
+
+---
+
+## 🌟 Benefícios esperados
+
+- Aumento do engajamento e da frequência de uso do sistema  
+- Incentivo à contribuição contínua dos usuários  
+- Criação de uma **identidade visual temática** e motivadora  
+- Fortalecimento do senso de **comunidade e reconhecimento**
+
+---
+
 ## 👨‍💻 Autor
 
 **Pedro Henrique Haupt**  

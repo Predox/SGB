@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Autores</title>
+
+  <!-- Bootstrap + Ícones -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Tipografias clássicas -->
+  <link href="https://fonts.googleapis.com/css2?family=Mystery+Quest&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Lora&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playball&family=Lora&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lora&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #1E2A24;
+      --bg-card: #25332C;
+      --gold: #C5A75B;
+      --gold-soft: #BBA665;
+      --text-main: #F2F1E9;
+      --text-secondary: #B2A77C;
+      --green-accent: #2F463C;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Lora', serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Títulos principais com Playball */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+
+      font-family: "Mystery Quest", system-ui;
+      color: var(--gold);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* Navbar brand (nome do sistema) */
+    .navbar-brand {
+        font-family: "Mystery Quest", system-ui;
+      font-size: 2.2rem;
+      color: var(--gold) !important;
+      letter-spacing: 1px;
+    }
+
+    /* Subtítulos menores (ex: "Autores cadastrados") */
+    h5 {
+        font-family: "Mystery Quest", system-ui;
+      font-size: 1.8rem;
+      color: var(--gold-soft);
+      margin-bottom: 1rem;
+    }
+
+    /* Links e botões continuam com Lora */
+    .nav-link,
+    .btn,
+    .table,
+    label {
+      font-family: 'Lora', serif;
+    }
+
+    /* Links da navbar */
+    .nav-link {
+      color: var(--text-secondary);
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+      padding: 1.5rem;
+    }
+
+    label {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      background-color: rgba(30, 42, 36, 0.6);
+      color: var(--text-main);
+      border: 1px solid rgba(197, 167, 91, 0.3);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      background-color: rgba(37, 51, 44, 0.9);
+      border-color: var(--gold);
+      box-shadow: 0 0 8px rgba(197, 167, 91, 0.4);
+    }
+
+    hr {
+      border-top: 1px solid rgba(197, 167, 91, 0.2);
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      color: var(--text-main);
+      border-collapse: separate;
+      border-spacing: 0 6px;
+    }
+
+    thead {
+      background-color: rgba(37, 51, 44, 0.8);
+      color: var(--gold);
+    }
+
+    tbody tr {
+      background-color: rgba(30, 42, 36, 0.7);
+      border-radius: 12px;
+      transition: 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(197, 167, 91, 0.08);
+    }
+
+    .btn {
+      border-radius: 10px;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .btn-success {
+      background-color: var(--green-accent);
+      color: var(--text-main);
+      border: none;
+    }
+
+    .btn-success:hover {
+      background-color: #3E5D4D;
+    }
+
+    .btn-secondary {
+      background-color: var(--gold-soft);
+      color: #1E2A24;
+      border: none;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--gold);
+      color: #1E2A24;
+    }
+
+    .btn-outline-primary {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--gold);
+      color: #1E2A24;
+    }
+
+    .btn-outline-danger {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline-danger:hover {
+      background-color: var(--gold);
+      color: #1E2A24;
+    }
+
+    a {
+      color: var(--gold-soft);
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--gold);
+    }
+
+    ::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
+    .container {
+      max-width: 1100px;
+    }
+
+    .table-wrapper {
+      background-color: rgba(37, 51, 44, 0.6);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid rgba(197, 167, 91, 0.2);
+    }
+
+    /* ==== TABELA PERSONALIZADA ==== */
+    .table-wrapper {
+      background-color: rgba(37, 51, 44, 0.7);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid rgba(197, 167, 91, 0.25);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    thead {
+      background: linear-gradient(90deg, rgba(37, 51, 44, 0.95), rgba(30, 42, 36, 0.95)) !important;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.7px;
+    }
+
+    thead th {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(197, 167, 91, 0.25);
+    }
+
+    tbody tr {
+      background-color: rgba(30, 42, 36, 0.65) !important;
+      border-bottom: 1px solid rgba(197, 167, 91, 0.1) !important;
+      transition: background-color 0.3s ease, transform 0.2s ease !important;
+    }
+
+    tbody td {
+      padding: 0.8rem 1rem;
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+
+    tbody tr:hover {
+      background-color: rgba(197, 167, 91, 0.12);
+      transform: scale(1.002);
+      box-shadow: 0 0 12px rgba(197, 167, 91, 0.08);
+    }
+
+    tbody td a {
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+
+    tbody td a:hover {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* rodapé vazio */
+    .table-empty {
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* ====== PERSONALIZAÇÃO DOS INPUTS ====== */
+    .form-control {
+      background-color: rgba(30, 42, 36, 0.85);
+      color: #F2F1E9;
+      border: 1px solid rgba(197, 167, 91, 0.35);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      color: #F2F1E9;
+      background-color: rgba(37, 51, 44, 0.95);
+      border-color: #C5A75B;
+      box-shadow: 0 0 8px rgba(197, 167, 91, 0.35);
+    }
+
+    .form-control::placeholder {
+      color: #B2A77C;
+      opacity: 0.7;
+    }
+
+    .form-control:not(:placeholder-shown) {
+      color: #F2F1E9;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8) sepia(0.3) saturate(0.6) hue-rotate(20deg);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button {
+      filter: invert(0.8);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg mb-5">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="bi bi-journal-richtext me-2"></i>Sistema de Biblioteca</a>
+      <div>
+        <a class="nav-link d-inline-block me-3" href="{% url 'cadastra_livros' %}">
+          <i class="bi bi-book me-1"></i>Livros
+        </a>
+        <a class="nav-link d-inline-block" href="{% url 'cadastra_autores' %}">
+          <i class="bi bi-person-lines-fill me-1"></i>Autores
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="text-center mb-4">
+      <i class="bi bi-pen me-2"></i>Cadastro de Autores
+    </h2>
+
+    <form method="post" class="card mb-5">
+      {% csrf_token %}
+      <input type="hidden" name="autor_id" value="{{ autor_editar.id|default:'' }}">
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nome</label>
+          <input class="form-control" name="nome" placeholder="Nome completo" value="{{ autor_editar.nome|default:'' }}" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Data de nascimento</label>
+          <input type="date" class="form-control" name="data_nascimento" value="{{ autor_editar.data_nascimento|date:'Y-m-d' }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Nacionalidade</label>
+          <input class="form-control" name="nacionalidade" placeholder="Ex: Brasileira" value="{{ autor_editar.nacionalidade|default:'' }}">
+        </div>
+      </div>
+
+      <hr>
+      <h5><i class="bi bi-journal-plus me-2"></i>Adicionar livros deste autor</h5>
+
+      <div id="livros-wrapper">
+        <div class="row g-2 align-items-end livro-grupo mb-2">
+          <div class="col-md-6">
+            <label class="form-label">Título</label>
+            <input class="form-control" name="livro_titulo[]" placeholder="Ex: Dom Casmurro">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Ano</label>
+            <input type="number" class="form-control" name="livro_ano[]" placeholder="1899">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Editora</label>
+            <input class="form-control" name="livro_editora[]" placeholder="Ex: Globo">
+          </div>
+          <div class="col-md-1 d-grid">
+            <button type="button" class="btn btn-outline-danger remove-livro" onclick="this.closest('.livro-grupo').remove()">
+              <i class="bi bi-dash-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <button type="button" class="btn btn-outline-primary" id="add-livro">
+          <i class="bi bi-plus-lg me-1"></i>Adicionar outro livro
+        </button>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-success" type="submit">
+          <i class="bi bi-check2-circle me-1"></i>Salvar
+        </button>
+        <a class="btn btn-secondary" href="{% url 'cadastra_autores' %}">
+          <i class="bi bi-x-circle me-1"></i>Cancelar
+        </a>
+      </div>
+    </form>
+
+    <div class="table-wrapper">
+      <h5 class="mb-3">
+        <i class="bi bi-people me-2"></i>Autores cadastrados
+      </h5>
+      <table class="table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Autor</th>
+            <th>Nasc.</th>
+            <th>Nacionalidade</th>
+            <th>Livros</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in autores %}
+          <tr>
+            <td>{{ a.nome }}</td>
+            <td>{{ a.data_nascimento|date:"d/m/Y" }}</td>
+            <td>{{ a.nacionalidade }}</td>
+            <td>{{ a.livros.count }}</td>
+            <td>
+              <a href="{% url 'edita_autor' a.id %}" class="me-3 text-decoration-none">
+                <i class="bi bi-pencil-square"></i> Editar
+              </a>
+              <a href="{% url 'excluir_autor' a.id %}" onclick="return confirm('Excluir autor e seus livros?')" class="text-decoration-none text-danger">
+                <i class="bi bi-trash"></i> Excluir
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted">
+              <i class="bi bi-exclamation-circle me-2"></i>Nenhum autor cadastrado
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('add-livro').addEventListener('click', function () {
+      const tpl = document.querySelector('.livro-grupo').cloneNode(true);
+      tpl.querySelectorAll('input').forEach(i => i.value = '');
+      document.getElementById('livros-wrapper').appendChild(tpl);
+    });
+  </script>
+</body>
+
+</html>

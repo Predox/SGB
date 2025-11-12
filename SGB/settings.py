@@ -162,14 +162,22 @@ import certifi
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'teuemail@gmail.com'
-EMAIL_HOST_PASSWORD = 'tuasenha'  # senha de app sem espaços
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
+EMAIL_PORT = 465
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = True
+
+EMAIL_HOST_USER = 'pedro.henrique.haupt@gmail.com'
+EMAIL_HOST_PASSWORD = 'zzjuocfwdtukqgex'  # senha de app sem espaços
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# ✅ Corrige problema do Python 3.13 no Windows
+# Corrige problema do Python 3.13 no Windows
 ssl_context = ssl.create_default_context(cafile=certifi.where())
 ssl._create_default_https_context = lambda *args, **kwargs: ssl_context
 
 
+import os
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
